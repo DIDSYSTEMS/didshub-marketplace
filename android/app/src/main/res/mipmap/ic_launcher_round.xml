@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Background Circle (Dark premium look) -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M54,54m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+    
+    <!-- Gold Border Circle -->
+    <path
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2"
+        android:pathData="M54,54m-45,0a45,45 0,1 1,90 0a45,45 0,1 1,-90 0" />
+
+    <!-- Sneaker Silhouette in Center -->
+    <!-- Sole -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M30,68 L78,68 C81,68 83,66 83,63 C83,60 80,59 76,59 L32,59 C29,59 27,61 27,64 C27,66 28,68 30,68 Z" />
+
+    <!-- Shoe Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,57 L29,42 C28,38 31,35 35,35 C38,35 40,38 42,40 L47,40 C50,40 52,36 55,33 L62,33 C64,33 66,35 66,37 C66,39 64,41 61,44 L55,51 L72,51 C76,51 78,53 78,56 L78,57 Z" />
+</vector>

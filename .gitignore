@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+backend/.env
+.env
+
+# Database mock state (auto-generated on server start)
+backend/database/mock_db.json
+
+# Android build outputs
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/*.keystore
+android/*.jks
+
+# Android IDE files
+.idea/
+*.iml
+android/.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

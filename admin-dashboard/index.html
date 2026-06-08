@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DIDSHub Admin Dashboard</title>
+  <meta name="description" content="DIDSHub Admin Dashboard — Manage products, orders, users, and analytics for the premium sneaker marketplace."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">D</div>
+        <h1>DIDSHub</h1>
+        <p>Admin Portal</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" placeholder="admin@didshub.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" placeholder="••••••••" required/>
+        </div>
+        <p id="login-error" class="error-msg" style="display:none;"></p>
+        <button type="submit" class="btn-primary btn-full" id="login-btn">Sign In to Dashboard</button>
+      </form>
+      <p class="login-hint">Default: admin@didshub.com / admin123</p>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboard" class="dashboard" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">D</div>
+        <div>
+          <h2>DIDSHub</h2>
+          <span>Admin Portal</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="overview" id="nav-overview">
+          <span class="nav-icon">📊</span> Overview
+        </a>
+        <a href="#" class="nav-item" data-tab="products" id="nav-products">
+          <span class="nav-icon">👟</span> Products
+        </a>
+        <a href="#" class="nav-item" data-tab="orders" id="nav-orders">
+          <span class="nav-icon">📦</span> Orders
+        </a>
+        <a href="#" class="nav-item" data-tab="users" id="nav-users">
+          <span class="nav-icon">👥</span> Users
+        </a>
+        <a href="#" class="nav-item" data-tab="reviews" id="nav-reviews">
+          <span class="nav-icon">⭐</span> Reviews
+        </a>
+        <a href="#" class="nav-item" data-tab="coupons" id="nav-coupons">
+          <span class="nav-icon">🎟️</span> Coupons
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="btn-logout">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle">☰</button>
+          <h2 id="page-title">Dashboard Overview</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="admin-badge">
+            <div class="avatar">A</div>
+            <span>Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Overview Tab -->
+      <section id="tab-overview" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card purple">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Users</span>
+              <span class="stat-value" id="stat-users">—</span>
+            </div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon">👟</div>
+            <div class="stat-info">
+              <span class="stat-label">Products</span>
+              <span class="stat-value" id="stat-products">—</span>
+            </div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+              <span class="stat-label">Total Orders</span>
+              <span class="stat-value" id="stat-orders">—</span>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <span class="stat-label">Revenue</span>
+              <span class="stat-value" id="stat-revenue">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Sales by Brand</h3>
+            <canvas id="brandChart" height="220"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Order Status Distribution</h3>
+            <canvas id="statusChart" height="220"></canvas>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>Recent Orders</h3>
+          <div class="table-wrap">
+            <table class="data-table" id="recent-orders-table">
+              <thead>
+                <tr><th>Order #</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody id="recent-orders-body"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>⚠️ Low Stock Alerts</h3>
+          <div id="low-stock-list" class="low-stock-list"></div>
+        </div>
+      </section>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="tab-content">
+        <div class="section-header">
+          <h3>Product Management</h3>
+          <button class="btn-primary" id="add-product-btn">+ Add Product</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Price</th><th>Stock</th><th>Rating</th><th>Actions</th></tr></thead>
+            <tbody id="products-body"><tr><td colspan="7" class="loading">Loading products...</td></tr></tbody>
+          </table>
+        </div>
+        <!-- Add Product Modal -->
+        <div id="product-modal" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header"><h3>Add New Product</h3><button class="modal-close" onclick="closeModal('product-modal')">✕</button></div>
+            <form id="product-form" class="modal-form">
+              <div class="form-row">
+                <div class="form-group"><label>Product Name</label><input type="text" id="p-name" required/></div>
+                <div class="form-group"><label>Brand</label>
+                  <select id="p-brand"><option value="1">Nike</option><option value="2">Adidas</option><option value="3">Puma</option><option value="4">New Balance</option><option value="5">Asics</option><option value="6">Reebok</option></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Category</label>
+                  <select id="p-category"><option value="1">Running Shoes</option><option value="2">Basketball Shoes</option><option value="3">Football Boots</option><option value="4">Training Shoes</option><option value="5">Lifestyle Sneakers</option></select>
+                </div>
+                <div class="form-group"><label>Price (₦)</label><input type="number" id="p-price" required/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Discount Price (₦)</label><input type="number" id="p-discount"/></div>
+                <div class="form-group"><label>Stock Quantity</label><input type="number" id="p-stock" required/></div>
+              </div>
+              <div class="form-group"><label>Available Sizes (comma-separated)</label><input type="text" id="p-sizes" placeholder="7,8,9,10,11,12"/></div>
+              <div class="form-group"><label>Available Colors (comma-separated)</label><input type="text" id="p-colors" placeholder="White,Black,Red"/></div>
+              <div class="form-group"><label>Description</label><textarea id="p-desc" rows="3"></textarea></div>
+              <div class="form-group"><label>Image URL</label><input type="url" id="p-image" placeholder="https://..."/></div>
+              <button type="submit" class="btn-primary btn-full">Create Product</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="tab-content">
+        <div class="section-header"><h3>Order Management</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>Customer</th><th>Amount</th><th>Status</th><th>Courier</th><th>Tracking</th><th>Actions</th></tr></thead>
+            <tbody id="orders-body"><tr><td colspan="7" class="loading">Loading orders...</td></tr></tbody>
+          </table>
+        </div>
+        <div id="order-update-modal" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header"><h3>Update Order</h3><button class="modal-close" onclick="closeModal('order-update-modal')">✕</button></div>
+            <form id="order-update-form" class="modal-form">
+              <input type="hidden" id="update-order-id"/>
+              <div class="form-group"><label>New Status</label>
+                <select id="update-status">
+                  <option value="placed">Placed</option><option value="payment_confirmed">Payment Confirmed</option>
+                  <option value="processing">Processing</option><option value="shipped">Shipped</option>
+                  <option value="out_for_delivery">Out for Delivery</option><option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Courier Name</label><input type="text" id="update-courier" placeholder="DHL Express"/></div>
+              <div class="form-group"><label>Tracking Number</label><input type="text" id="update-tracking" placeholder="DHL1234567"/></div>
+              <button type="submit" class="btn-primary btn-full">Update Order</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users Tab -->
+      <section id="tab-users" class="tab-content">
+        <div class="section-header"><h3>Customer Management</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th></tr></thead>
+            <tbody id="users-body"><tr><td colspan="6" class="loading">Loading users...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Reviews Tab -->
+      <section id="tab-reviews" class="tab-content">
+        <div class="section-header"><h3>Review Moderation</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Reviewer</th><th>Rating</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="reviews-body"><tr><td colspan="6" class="loading">Loading reviews...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Coupons Tab -->
+      <section id="tab-coupons" class="tab-content">
+        <div class="section-header">
+          <h3>Coupon Management</h3>
+          <button class="btn-primary" id="add-coupon-btn">+ Create Coupon</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Code</th><th>Type</th><th>Discount</th><th>Min Order</th><th>Active</th><th>Created</th></tr></thead>
+            <tbody id="coupons-body"><tr><td colspan="6" class="loading">Loading coupons...</td></tr></tbody>
+          </table>
+        </div>
+        <div id="coupon-modal" class="modal" style="display:none;">
+          <div class="modal-content">
+            <div class="modal-header"><h3>Create Coupon</h3><button class="modal-close" onclick="closeModal('coupon-modal')">✕</button></div>
+            <form id="coupon-form" class="modal-form">
+              <div class="form-row">
+                <div class="form-group"><label>Coupon Code</label><input type="text" id="c-code" placeholder="SUMMER20" required/></div>
+                <div class="form-group"><label>Type</label><select id="c-type"><option value="percentage">Percentage</option><option value="fixed">Fixed Amount</option></select></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Discount Value</label><input type="number" id="c-value" required/></div>
+                <div class="form-group"><label>Min Order (₦)</label><input type="number" id="c-min" value="0"/></div>
+              </div>
+              <div class="form-group"><label>Expiry Date</label><input type="date" id="c-expiry"/></div>
+              <button type="submit" class="btn-primary btn-full">Create Coupon</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" style="display:none;"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

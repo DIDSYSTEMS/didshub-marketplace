@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="colorPrimary">#121212</color>
+    <color name="colorPrimaryVariant">#1E1E2E</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSecondary">#6C63FF</color>
+    <color name="colorSecondaryVariant">#5850DB</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorBackground">#0F0F17</color>
+    <color name="colorSurface">#1A1A2E</color>
+    <color name="colorOnSurface">#F0F0F5</color>
+
+    <!-- Semantic Colors -->
+    <color name="colorError">#FF6584</color>
+    <color name="colorSuccess">#22C55E</color>
+    <color name="colorWarning">#F97316</color>
+    <color name="colorAccent">#6C63FF</color>
+
+    <!-- Text Colors -->
+    <color name="textPrimary">#F0F0F5</color>
+    <color name="textSecondary">#8888AA</color>
+    <color name="textHint">#555577</color>
+
+    <!-- UI Colors -->
+    <color name="cardBackground">#16161F</color>
+    <color name="dividerColor">#1E1E30</color>
+    <color name="shimmerHighlight">#2A2A40</color>
+
+    <!-- White theme for specific components -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
